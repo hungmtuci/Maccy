@@ -115,7 +115,12 @@ extension SharedStateTests {
 
     @Test("Image from Universal Clipboard")
     func imageFromUniversalClipboard() throws {
-      let url = try #require(Bundle(for: BundleToken.self).url(forResource: "guy", withExtension: "jpeg"))
+      #if SWIFT_PACKAGE
+      let fixtureBundle = Bundle.module
+      #else
+      let fixtureBundle = Bundle(for: BundleToken.self)
+      #endif
+      let url = try #require(fixtureBundle.url(forResource: "guy", withExtension: "jpeg"))
       let fileURLContent = HistoryItemContent(
         type: NSPasteboard.PasteboardType.fileURL.rawValue,
         value: url.dataRepresentation

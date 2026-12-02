@@ -285,6 +285,12 @@ extension SharedStateTests {
       #expect(Defaults[.pinOrder].pins == [item.item.pin].compactMap { $0 })
     }
 
+    @Test("Pins without a free key get no shortcuts")
+    func noShortcutsForPinWithoutKey() {
+      #expect(KeyShortcut.create(character: "").isEmpty)
+      #expect(KeyShortcut.create(character: "b").count == 3)
+    }
+
     @Test("Pinning after all shortcuts are assigned")
     func pinningAfterAllShortcutsAreAssigned() async throws {
       let supportedPins = HistoryItem.supportedPins
@@ -455,12 +461,19 @@ extension SharedStateTests {
         try context.fetchCount(FetchDescriptor<HistoryItemContent>()) == contents,
         sourceLocation: sourceLocation
       )
+      #if SWIFT_PACKAGE
+      #expect(
+        try context.fetch(FetchDescriptor<HistoryItemContent>()).filter { $0.item == nil }.count == orphaned,
+        sourceLocation: sourceLocation
+      )
+      #else
       #expect(
         try context.fetchCount(FetchDescriptor<HistoryItemContent>(
           predicate: #Predicate { $0.item == nil }
         )) == orphaned,
         sourceLocation: sourceLocation
       )
+      #endif
     }
 
     private func historyItem(_ value: String, persisted: Bool = true) -> HistoryItem {

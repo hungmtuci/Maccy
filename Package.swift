@@ -47,6 +47,21 @@ let package = Package(
       swiftSettings: [
         .defaultIsolation(MainActor.self)
       ]
+    ),
+    .testTarget(
+      name: "MaccyTests",
+      dependencies: [
+        "Maccy",
+        .product(name: "Defaults", package: "Defaults"),
+        .product(name: "Sauce", package: "Sauce")
+      ],
+      path: "MaccyTests",
+      exclude: [
+        "Info.plist"
+      ],
+      resources: [
+        .copy("Fixtures/guy.jpeg")
+      ]
     )
   ]
 )

@@ -6,7 +6,16 @@ import Sparkle
 import SwiftUI
 
 class AppDelegate: NSObject, NSApplicationDelegate {
-  nonisolated static let isTesting = CommandLine.arguments.contains("enable-testing")
+  nonisolated static let isTesting: Bool = {
+    #if DEBUG
+    if CommandLine.arguments.contains("enable-testing")
+      || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+      || ProcessInfo.processInfo.processName.contains("swiftpm-testing-helper") {
+      return true
+    }
+    #endif
+    return false
+  }()
   var panel: FloatingPanel<ContentView>!
 
   @objc
