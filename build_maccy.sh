@@ -12,7 +12,7 @@ export COPYFILE_DISABLE=1
 
 APP_NAME="Maccy"
 BUNDLE_ID="org.p0deje.Maccy"
-VERSION="3.1.5-custom"
+VERSION="3.1.6-custom"
 APP_BUNDLE="$PROJECT_DIR/$APP_NAME.app"
 ROOT_WORKSPACE_DIR="$(cd "$PROJECT_DIR/.." && pwd)"
 WORKSPACE_APP_BUNDLE="$ROOT_WORKSPACE_DIR/$APP_NAME.app"
@@ -140,7 +140,7 @@ cat > "$CONTENTS_DIR/Info.plist" <<EOF
 	<key>CFBundleShortVersionString</key>
 	<string>${VERSION}</string>
 	<key>CFBundleVersion</key>
-	<string>314</string>
+	<string>315</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright © Alexey Rodionov • Custom Edition by Hung Le Xuan</string>
 	<key>NSAppleEventsUsageDescription</key>
